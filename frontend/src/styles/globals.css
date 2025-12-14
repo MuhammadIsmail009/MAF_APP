@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+.card {
+  @apply rounded-xl border border-border bg-card/80 backdrop-blur shadow-lg;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-soft transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-lg border border-accent text-accent px-4 py-2 text-sm font-medium hover:bg-accent/10 transition-colors;
+}
+
+.badge-danger {
+  @apply inline-flex items-center rounded-full bg-danger-soft px-2 py-0.5 text-xs font-medium text-danger shadow-glow-danger;
+}
+
+

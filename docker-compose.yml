@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    # REMOVED: - ./backend:/app (For Production/Testing)
+    volumes:
+      
+      - backend-uploads:/app/uploads
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./forensics.db
+      - PYTHONUNBUFFERED=1
+    networks:
+      - forensics-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/files"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend     # <-- CORRECT CONTEXT
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000 # <-- Changed localhost to service name
+    depends_on:
+      - backend
+    networks:
+      - forensics-network
+
+volumes:
+  backend-uploads:
+
+networks:
+  forensics-network:
+    driver: bridge
